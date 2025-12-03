@@ -453,7 +453,7 @@ def create_app():
             return jsonify({"error": "unauthorized"}), 401
         conn = get_db()
         cur = conn.cursor()
-        cur.execute("SELECT report_json FROM analysis_reports WHERE id=?", (rid,))
+        cur.execute("SELECT report_json FROM analysis_reports WHERE id= ?", (rid,))
         row = cur.fetchone()
         conn.close()
         if not row:
